@@ -1104,14 +1104,17 @@ pub fn block_of(f: vk::Format) -> Option<(u32, u32, u32)> {
 /// neither filled nor given video memory: close up they look as the game's next level down. A
 /// trade-off for cards of 6 GB: at the defaults the images the last 2 flips used are 3.0-3.8 GB,
 /// with the mirror's and the driver's 4.3-5.3 GB, more than the ~4.8-5.3 GB Windows gives such a
-/// card beside Chrome and Discord (NATIVE-FINDINGS.md 2026-12-07 and 2026-12-12).
+/// card beside Chrome and Discord (NATIVE-FINDINGS.md 2026-12-07 and 2026-12-12). On an 8 GB card
+/// at Full the same pressure gave back 14,700 of 19,000 textures within 1,800 flips and the
+/// frame rate fell to 7-18 (a 3070 Ti's log, 2026-12-13).
 /// `DS_NATIVE_TEX_LESS=1` or `=0` (tests) holds it on or off whatever the setting.
 static TEX_DETAIL: std::sync::atomic::AtomicU8 = std::sync::atomic::AtomicU8::new(0);
 static TEX_AUTO_LESS: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
 /// A budget under this many MiB at the start makes Automatic Reduced: an 8 GB card's is ~6.8-7.4
-/// GB beside Chrome and Discord, a 6 GB card's ~4.8-5.6.
-pub const TEX_AUTO_BELOW_MIB: u64 = 6144;
+/// GB beside Chrome and Discord, a 6 GB card's ~4.8-5.6. 8192 MiB includes 8 GB cards, which
+/// otherwise started Full and waited a minute for the step-down (`tex_auto_short_ticks`).
+pub const TEX_AUTO_BELOW_MIB: u64 = 8192;
 
 fn tex_less_forced() -> Option<bool> {
     static ON: std::sync::OnceLock<Option<bool>> = std::sync::OnceLock::new();

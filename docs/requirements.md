@@ -15,7 +15,7 @@ Measured on that PC: the game reserves about 24 to 32 GB of memory and page file
 The card needs Vulkan 1.3. Only an RTX 4090 was tested. Smaller cards were simulated on it by giving the game less video memory.
 
 - **12 GB or more:** the game fits.
-- **8 GB:** the game gives back textures it is not using and makes them again when needed. In the simulation it played the tested walks at 2 to 4 fps below the 4090's own rate, with some more short stutters.
+- **8 GB:** Texture Detail on Automatic picks Reduced, so large textures are drawn at half size and fit. At Full, the game gives back textures it is not using and makes them again when needed; in the simulation it played the tested walks at 2 to 4 fps below the 4090's own rate, with some more short stutters. A real 8 GB card has not been tested.
 - **6 GB:** Texture Detail on Automatic picks Reduced, smaller textures that fit. In the simulation the walks played at about the 8 GB card's rate.
 - **4 GB or less:** not tested with the native renderer.
 

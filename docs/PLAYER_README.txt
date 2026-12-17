@@ -218,11 +218,11 @@ Graphics card: Vulkan 1.3. Only an RTX 4090 was tested. Smaller cards were simul
 giving the game less video memory. That shows how much memory the game needs, but not how fast
 a smaller card is.
 - 12 GB or more: the game fits.
-- 8 to 12 GB: in busy places the game keeps some textures in system memory. The picture stays
-  right. The frame rate there can drop.
-- 6 GB: large textures are drawn at half resolution so the game fits, and some go to system
-  memory. In a simulation of a 6 GB card in a 16 GB PC the tested walk drew whole. A real 6 GB
-  card has not been tested.
+- 8 to 12 GB: at full texture detail in busy places the game keeps some textures in system
+  memory. The picture stays right. The frame rate there can drop.
+- 8 GB or less: Texture Detail on Automatic picks Reduced, so large textures are drawn at half
+  resolution; on 6 GB cards some also go to system memory. In a simulation of a 6 GB card in a
+  16 GB PC the tested walk drew whole. A real 6 GB card has not been tested.
 - 4 GB: the game runs and draws right in the tested levels, but even on the 4090 it ran at
   about 9 to 30 frames a second with what a 4 GB card leaves a game. Large textures are drawn
   at half resolution there. Cards with 4 GB are
@@ -258,8 +258,9 @@ Known issues
 - AMD and Intel graphics cards have not been tested.
 - On graphics cards with 12 GB or less the game can run short of graphics memory in busy
   places. It then keeps some textures in system memory, and the frame rate there can drop.
-- On cards with 6 GB or less, large textures are drawn at half resolution so they fit. On
-  cards with 4 or 5 GB the game also keeps its large images in system memory from the start.
+- On cards with 8 GB or less, Texture Detail on Automatic picks Reduced: large textures are
+  drawn at half resolution so they fit. On cards with 4 or 5 GB the game also keeps its large
+  images in system memory from the start.
   It runs, but slowly.
 - PCs with 16 GB of memory have not been tested on a real PC. A simulation of one played the
   tested levels. 32 GB is recommended.

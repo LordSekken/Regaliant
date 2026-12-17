@@ -232,8 +232,8 @@ pub fn graphics_items() -> Vec<Item> {
             id: s("TextureDetail"),
             label: s("Texture Detail"),
             // (A card's video memory: `::native::exec::tex_less`; Automatic is Reduced where the
-            // card's budget at the start is under 6 GB, 2026-12-12.)
-            tooltip: s("Reduced saves video memory for cards of 6 GB. Automatic picks it on such cards and when video memory runs short."),
+            // card's budget at the start is under 8 GiB (8 GB cards included), 2026-12-17.)
+            tooltip: s("Reduced saves video memory on cards with 8 GB or less. Automatic picks it on such cards and when video memory runs short."),
             kind: ItemKind::Choice(vec![s("Automatic"), s("Full"), s("Reduced")], 0),
         },
         Item {
